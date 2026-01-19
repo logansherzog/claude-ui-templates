@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{TITLE}}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            surface: {
+              0: '#09090b',
+              1: '#18181b',
+              2: '#27272a',
+              3: '#3f3f46',
+            },
+            accent: {
+              DEFAULT: '#3b82f6',
+              hover: '#2563eb',
+            },
+            success: '#22c55e',
+            warning: '#eab308',
+            danger: '#ef4444',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    @media print {
+      body { background: white !important; color: black !important; }
+      .no-print { display: none !important; }
+      .print-break { page-break-before: always; }
+    }
+  </style>
+</head>
+<body class="dark bg-surface-0 text-zinc-100 min-h-screen">
+
+  <!-- Print Button -->
+  <div class="no-print fixed top-4 right-4">
+    <button onclick="window.print()" class="bg-accent hover:bg-accent-hover text-white px-4 py-2 rounded-lg text-sm transition-colors flex items-center gap-2">
+      <span>🖨</span> Print / PDF
+    </button>
+  </div>
+
+  <div class="max-w-4xl mx-auto px-8 py-12">
+
+    <!-- Report Header -->
+    <header class="mb-12 pb-8 border-b border-surface-2">
+      <div class="flex items-start justify-between">
+        <div>
+          <h1 class="text-3xl font-semibold mb-2">{{TITLE}}</h1>
+          <p class="text-zinc-400">{{SUBTITLE}}</p>
+        </div>
+        <div class="text-right text-sm text-zinc-500">
+          <p>{{DATE}}</p>
+          <p>{{AUTHOR}}</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Executive Summary -->
+    <section class="mb-12">
+      <h2 class="text-lg font-semibold mb-4 text-accent">Executive Summary</h2>
+      <div class="bg-surface-1 border border-surface-2 rounded-xl p-6">
+        {{EXECUTIVE_SUMMARY}}
+      </div>
+    </section>
+
+    <!-- Key Metrics -->
+    <section class="mb-12">
+      <h2 class="text-lg font-semibold mb-4">Key Metrics</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        {{KEY_METRICS}}
+      </div>
+    </section>
+
+    <!-- Main Content Sections -->
+    {{REPORT_SECTIONS}}
+
+    <!-- Footer -->
+    <footer class="mt-16 pt-8 border-t border-surface-2 text-center text-sm text-zinc-500">
+      <p>{{FOOTER_TEXT}}</p>
+      <p class="mt-1">Generated {{TIMESTAMP}}</p>
+    </footer>
+
+  </div>
+</body>
+</html>

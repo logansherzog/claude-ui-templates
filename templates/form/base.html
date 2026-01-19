@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{TITLE}}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            surface: {
+              0: '#09090b',
+              1: '#18181b',
+              2: '#27272a',
+              3: '#3f3f46',
+            },
+            accent: {
+              DEFAULT: '#3b82f6',
+              hover: '#2563eb',
+            },
+            success: '#22c55e',
+            warning: '#eab308',
+            danger: '#ef4444',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    .fade-in { animation: fadeIn 0.3s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); }
+  </style>
+</head>
+<body class="dark bg-surface-0 text-zinc-100 min-h-screen flex items-center justify-center p-6">
+
+  <div class="w-full max-w-lg fade-in">
+    <!-- Header -->
+    <div class="text-center mb-8">
+      <h1 class="text-2xl font-semibold mb-2">{{TITLE}}</h1>
+      <p class="text-zinc-400">{{DESCRIPTION}}</p>
+    </div>
+
+    <!-- Form Card -->
+    <div class="bg-surface-1 border border-surface-2 rounded-xl p-8">
+      <form id="form" class="space-y-6">
+        {{FORM_FIELDS}}
+
+        <!-- Submit Button -->
+        <div class="pt-4">
+          <button
+            type="submit"
+            class="w-full bg-accent hover:bg-accent-hover text-white py-3 rounded-lg font-medium transition-colors"
+          >
+            {{SUBMIT_TEXT}}
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Footer text -->
+    <p class="text-center text-xs text-zinc-500 mt-6">{{FOOTER_TEXT}}</p>
+  </div>
+
+  <script>
+    document.getElementById('form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const data = Object.fromEntries(formData);
+      console.log('Form submitted:', data);
+      // Add your submission logic here
+      alert('Form submitted! Check console for data.');
+    });
+  </script>
+</body>
+</html>
